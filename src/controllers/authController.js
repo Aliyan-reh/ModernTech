@@ -1,6 +1,14 @@
 const User = require('../models/User');
-const generateToken = require('../utils/jwtUtils');
+const dotenv = require('dotenv');
+dotenv.config();
+const jwt = require('jsonwebtoken');
 
+// Generate token
+const generateToken = (id) => {
+  return jwt.sign({ id }, process.env.JWT_SECRET, {
+    expiresIn: '1h',
+  });
+};
 // Register user
 const registerUser = async (req, res, next) => {
   const { username, email, password } = req.body;
